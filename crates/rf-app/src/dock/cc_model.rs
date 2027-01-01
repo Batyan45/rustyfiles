@@ -689,7 +689,7 @@ impl Quick {
         match self {
             Quick::Dark => L::Moon,
             Quick::Awake if matches!(s.lid, Lid::Failed | Lid::RestoreFailed) => L::TriangleAlert,
-            Quick::Awake if s.lid == Lid::Armed => L::Monitor,
+            Quick::Awake if s.lid == Lid::Armed => L::Laptop,
             Quick::Awake => L::Coffee,
             Quick::Power => match s.power {
                 _ if s.saver => L::Leaf,
@@ -1833,7 +1833,7 @@ mod tests {
         assert!(Quick::Awake.lit(&s));
         assert!(Quick::Awake.tip(&s, EN).contains("reopen"));
         s.awake = true;
-        assert_eq!(Quick::Awake.icon(&s), L::Monitor);
+        assert_eq!(Quick::Awake.icon(&s), L::Laptop);
         s.lid = Lid::Ready;
         assert_eq!(Quick::Awake.icon(&s), L::Coffee);
         assert!(Quick::Awake.lit(&s));
